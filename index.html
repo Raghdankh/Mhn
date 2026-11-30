@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رحلتي المهنية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: مرح ودافئ لطالبات الابتدائي، مع رسمية الشهادة
+   IDEA: طريق رحلة بخمس محطات يتقدم مع كل خطوة
+   PICTURE: مشهد سماء وتلال وطريق متعرج + بطاقات مهن مرسومة
+   COLOUR: سماء فاتحة، بنفسجي غامق للنص، أصفر/وردي/فيروزي للمحطات
+   TYPE: Sakkal Majalla ثم Amiri */
+:root{--ink:#2b2d42;--pur:#3a0ca3;--pink:#ef476f;--yel:#ffd166;--teal:#06a77d;--blue:#118ab2;--org:#f4845f;--sky:#e8f6ff;
+--f:'Sakkal Majalla','Amiri','Traditional Arabic',serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--sky);color:var(--ink);font:24px/1.45 var(--f);overflow-x:clip}
+button{font-family:inherit;cursor:pointer;color:inherit}
+.scene{position:relative;background:linear-gradient(#bfe6ff,#e8f6ff)}
+.scene svg.bg{display:block;width:100%;height:auto}
+.scene .tt{position:absolute;top:6%;right:4%;text-align:right}
+.scene h1{margin:0;font-size:clamp(40px,6vw,74px);line-height:1;color:var(--pur)}
+.scene .tt p{margin:4px 0 0;font-size:clamp(18px,2.2vw,26px);color:#40407a}
+.qbtn{position:absolute;top:6%;left:3%;background:#fff;border:3px solid var(--pur);border-radius:16px;padding:6px 16px;font-size:22px;display:flex;align-items:center;gap:8px;color:var(--pur)}
+.qbtn b{background:var(--pink);color:#fff;border-radius:999px;min-width:32px;padding:0 8px;text-align:center}
+.stone{transition:transform .35s}
+.stone circle.s{fill:#fff;stroke:#c9b8f5;stroke-width:5}
+.stone.done circle.s{fill:var(--yel);stroke:#e9a800}
+.stone.cur circle.s{fill:var(--pink);stroke:#b3123f}
+.stone text{font:700 26px var(--f);fill:var(--ink)}
+.stone.cur text,.stone.done text{fill:#fff}
+.stone .lb{font:700 22px var(--f);fill:#3d3570}
+.stone.cur .lb{fill:var(--pink)}
+main{max-width:1180px;margin:-10px auto 0;padding:0 14px 60px}
+.card{background:#fff;border-radius:28px;padding:22px clamp(16px,3vw,34px) 26px;box-shadow:0 8px 0 #cfe3f5,0 2px 20px #0001;position:relative}
+.q{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.q svg{width:66px;height:66px;flex:none}
+.q h2{margin:0;font-size:clamp(32px,4vw,46px);line-height:1.1;color:var(--pur)}
+.q p{margin:2px 0 0;color:#6b6f80;font-size:22px}
+input[type=text]{width:100%;font:inherit;font-size:34px;padding:10px 18px;border:3px solid #c9b8f5;border-radius:18px;background:#faf8ff}
+input[type=text]:focus{outline:4px solid #ef476f44;border-color:var(--pink)}
+.grades{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:16px}
+@media(max-width:700px){.grades{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.gr{border:3px solid var(--c);background:#fff;border-radius:18px;padding:6px 4px;font-size:22px;line-height:1.2;color:var(--c);font-weight:700}
+.gr b{display:block;font-size:40px}
+.gr.on{background:var(--c);color:#fff}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.tiles.sm{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.tile{position:relative;border:3px solid transparent;background:var(--t);border-radius:22px;padding:12px 6px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:24px;font-weight:700;line-height:1.15;text-align:center;transition:transform .15s}
+.tile:hover{transform:translateY(-3px)}
+.tile .ill{width:84px;height:84px;background:#fff;border-radius:50%;display:grid;place-items:center;box-shadow:0 4px 0 #0001}
+.tile .ill svg{width:62px;height:62px}
+.tiles.sm .tile{flex-direction:row;justify-content:flex-start;padding:10px 12px;text-align:right;font-size:23px}
+.tiles.sm .tile .ill{width:54px;height:54px;flex:none}
+.tiles.sm .tile .ill svg{width:32px;height:32px}
+.tile.on{border-color:var(--c);box-shadow:0 0 0 3px var(--c)}
+.tile.on::after{content:"";position:absolute;top:-10px;left:-10px;width:36px;height:36px;border-radius:50%;background:var(--c) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-9' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/24px no-repeat;border:3px solid #fff}
+.tile:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.goals .tile{font-size:24px}
+#other{margin-top:14px;display:none}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+.btn{border:0;border-radius:18px;padding:8px 26px;font-size:28px;font-weight:700;min-height:58px;color:#fff;background:var(--pur);display:inline-flex;align-items:center;gap:10px;box-shadow:0 5px 0 #1f0560}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #1f0560}
+.btn svg{width:28px;height:28px}
+.btn.pink{background:var(--pink);box-shadow:0 5px 0 #a3163c}
+.btn.teal{background:var(--teal);box-shadow:0 5px 0 #03694e}
+.btn.lt{background:#fff;color:var(--pur);border:3px solid var(--pur);box-shadow:none}
+.btn.red{background:#fff;color:var(--pink);border:3px solid var(--pink);box-shadow:none;font-size:22px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.hint{color:var(--pink);font-size:22px}
+.step{display:none}.step.show{display:block;animation:pop .35s}
+@keyframes pop{from{opacity:0;transform:translateY(14px)}}
+@media(prefers-reduced-motion:reduce){.step.show{animation:none}.stone{transition:none}}
+.pv{width:100%;position:relative;overflow:hidden;border-radius:10px;box-shadow:0 6px 24px #0002;margin-top:8px}
+.pv .cert{position:absolute;top:0;right:0;transform-origin:top right}
+.yay{text-align:center}
+.yay h2{justify-content:center}
+.panel{position:fixed;inset:0;background:#2b2d4299;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}
+.panel.show{display:flex}
+.panel .card{width:min(640px,100%);max-height:90vh;overflow:auto}
+.panel ol{font-size:24px;padding-inline-start:30px}
+.panel li button{border:0;background:none;color:var(--pink);font-size:20px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(140px);background:var(--teal);color:#fff;padding:10px 28px;border-radius:16px;font-size:26px;transition:transform .3s;z-index:6}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* ===== الشهادة ===== */
+.cert{width:1122px;height:792px;position:relative;font-family:var(--f);color:var(--ink);overflow:hidden;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.cert>svg.frame{position:absolute;inset:0;width:100%;height:100%}
+.cert .hd{position:absolute;top:58px;right:112px;left:112px;display:flex;justify-content:space-between;font-size:18px;line-height:1.3;color:#40407a}
+.cert .ttl{position:absolute;top:52px;left:0;right:0;text-align:center}
+.cert .ttl h1{margin:0;font-size:54px;line-height:1.1;color:var(--pur)}
+.cert .ttl div{font-size:24px;color:var(--pink)}
+.cert .who{position:absolute;top:196px;right:84px;width:660px;text-align:center}
+.cert .who .l{font-size:28px;color:#6b6f80;line-height:1}
+.cert .rib{position:relative;height:96px;margin-top:4px}
+.cert .rib svg{position:absolute;inset:0;width:100%;height:100%}
+.cert .rib span{position:absolute;inset:0;display:grid;place-items:center;font-size:52px;font-weight:700;color:#fff;padding:0 70px 8px;line-height:1}
+.cert .who .g{font-size:26px;color:var(--pur);font-weight:700}
+.cert .med{position:absolute;top:168px;left:96px;width:250px;text-align:center}
+.cert .med .c{width:170px;height:170px;margin:auto;position:relative}
+.cert .med .c>svg{position:absolute;inset:0;width:100%;height:100%}
+.cert .med .c .in{position:absolute;inset:38px;background:#fff;border-radius:50%;display:grid;place-items:center}
+.cert .med .c .in svg{width:70px;height:70px}
+.cert .med .l{font-size:24px;color:#6b6f80;line-height:1.1;margin-top:2px}
+.cert .med .j{font-size:38px;font-weight:700;color:var(--pink);line-height:1.1}
+.cert .cols{position:absolute;top:438px;right:76px;left:76px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cert .col{border:3px solid var(--c);border-radius:26px;padding:34px 14px 10px;position:relative;min-height:172px;background:var(--t)}
+.cert .col .h{position:absolute;top:-26px;right:50%;transform:translateX(50%);background:var(--c);color:#fff;border-radius:999px;padding:2px 18px 2px 10px;display:flex;align-items:center;gap:8px;font-size:26px;font-weight:700;white-space:nowrap}
+.cert .col .h i{width:38px;height:38px;background:#fff;border-radius:50%;display:grid;place-items:center}
+.cert .col .h i svg{width:24px;height:24px}
+.cert .col ul{list-style:none;margin:0;padding:0;font-size:26px;line-height:1.35}
+.cert .col li{display:flex;align-items:center;gap:8px;margin:3px 0}
+.cert .col li svg{width:26px;height:26px;flex:none}
+.cert .pr{position:absolute;top:640px;left:0;right:0;text-align:center;font-size:27px;color:var(--pur);font-weight:700}
+.cert .sig{position:absolute;bottom:56px;right:110px;left:110px;display:flex;justify-content:space-between;align-items:flex-end;font-size:22px;text-align:center;line-height:1.3}
+.cert .sig b{color:var(--pur);font-size:24px}
+.cert .dt{color:#6b6f80;font-size:20px}
+.cert .emp{opacity:.35}
+#printArea{display:none}
+@page{size:A4 landscape;margin:0}
+@media print{body{background:#fff}.scene,main,.panel,.toast{display:none!important}#printArea{display:block}
+#printArea .cert{break-after:page;page-break-after:always;width:297mm;height:209mm}}
+</style>
+</head>
+<body>
+<div class="scene">
+<svg class="bg" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <circle cx="1090" cy="-10" r="0" fill="none"/>
+  <g fill="#fff"><ellipse cx="560" cy="60" rx="60" ry="22"/><ellipse cx="600" cy="45" rx="40" ry="26"/><ellipse cx="880" cy="95" rx="50" ry="18"/><ellipse cx="910" cy="82" rx="32" ry="22"/></g>
+  <circle cx="120" cy="150" r="34" fill="#ffd166"/><g stroke="#ffd166" stroke-width="5" stroke-linecap="round"><path d="M120 98v-14M120 202v14M68 150H54M172 150h14M83 113l-10-10M157 187l10 10M157 113l10-10M83 187l-10 10"/></g>
+  <path d="M0 230C150 180 300 200 420 220S700 170 860 200 1100 190 1200 175V300H0z" fill="#9be3b8"/>
+  <path d="M0 260C200 230 380 250 560 262S900 230 1200 245V300H0z" fill="#6fcf97"/>
+  <path id="road" d="M1150 268C1040 230 960 280 860 250S700 200 600 236 420 280 320 246 160 220 60 250" fill="none" stroke="#fff6d8" stroke-width="22" stroke-linecap="round"/>
+  <path d="M1150 268C1040 230 960 280 860 250S700 200 600 236 420 280 320 246 160 220 60 250" fill="none" stroke="#f1c75b" stroke-width="3" stroke-dasharray="10 12"/>
+  <g id="stones"></g>
+  <g transform="translate(40 200)"><path d="M0 50V0M0 2h34l-8 10 8 10H0" fill="#ef476f" stroke="#2b2d42" stroke-width="3" stroke-linejoin="round"/></g>
+</svg>
+<div class="tt"><h1>رحلتي المهنية</h1><p>ابتدائية الخنساء برغدان · التوجيه الطلابي</p></div>
+<button class="qbtn" id="openQ"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg>شهادات الحصة <b id="qc">0</b></button>
+</div>
+
+<main>
+  <div class="card">
+    <section class="step" data-s="0">
+      <div class="q"><span id="ic0"></span><div><h2>أهلًا يا بطلة! ما اسمك؟</h2><p>اكتبي اسمك الثلاثي ثم اختاري صفك</p></div></div>
+      <input type="text" id="name" placeholder="اسمي الثلاثي" autocomplete="off">
+      <div class="grades" id="grades"></div>
+    </section>
+    <section class="step" data-s="1">
+      <div class="q"><span id="ic1"></span><div><h2>ماذا تحلمين أن تكوني؟</h2><p>اختاري مهنة واحدة</p></div></div>
+      <div class="tiles" id="jobs"></div>
+      <input type="text" id="other" placeholder="اكتبي المهنة التي تحلمين بها">
+    </section>
+    <section class="step" data-s="2">
+      <div class="q"><span id="ic2"></span><div><h2>ماذا تحبين أن تفعلي؟</h2><p>اختاري حتى 3</p></div></div>
+      <div class="tiles sm" id="likes"></div>
+    </section>
+    <section class="step" data-s="3">
+      <div class="q"><span id="ic3"></span><div><h2>بماذا تتميزين؟</h2><p>اختاري حتى 3 من مهاراتك</p></div></div>
+      <div class="tiles sm" id="skills"></div>
+    </section>
+    <section class="step" data-s="4">
+      <div class="q"><span id="ic4"></span><div><h2>ما طموحك وهدفك؟</h2><p>اختاري حتى 2</p></div></div>
+      <div class="tiles sm goals" id="goals"></div>
+    </section>
+    <section class="step yay" data-s="5">
+      <div class="q"><span id="ic5"></span><div><h2>شهادتك جاهزة، أحسنتِ!</h2></div></div>
+      <div class="pv" id="pv"></div>
+    </section>
+    <div class="nav">
+      <button class="btn lt" id="prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>السابق</button>
+      <span class="hint" id="hint"></span>
+      <button class="btn pink" id="next">التالي<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="btn lt" id="printOne" hidden>اطبعي هذه فقط</button>
+      <button class="btn teal" id="add" hidden><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>حفظ وطالبة جديدة</button>
+    </div>
+  </div>
+</main>
+
+<div class="panel" id="panel"><div class="card">
+  <div class="q"><div><h2>شهادات الحصة</h2><p>تُطبع كلها مرة واحدة، كل شهادة في ورقة</p></div></div>
+  <ol id="qlist"></ol>
+  <div class="nav"><button class="btn teal" id="printAll">اطبعي الكل</button><button class="btn red" id="clear">تفريغ القائمة</button><button class="btn lt" id="closeQ">إغلاق</button></div>
+</div></div>
+<div id="printArea"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const O='#2b2d42';
+const sw=(w)=>`stroke="${O}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+const TOOTH='M16 12c-5 0-7 5-5 10 1 3 2 6 2 10 0 3 2 5 3 5 2 0 3-4 4-8 1-2 7-2 8 0 1 4 2 8 4 8 1 0 3-2 3-5 0-4 1-7 2-10 2-5 0-10-5-10-3 0-5 2-8 2s-5-2-8-2z';
+const STAR='M32 6l7.6 15.4 17 2.5-12.3 12 2.9 16.9L32 44.8l-15.2 8 2.9-16.9-12.3-12 17-2.5z';
+// مهن: [اسم، لون، خلفية، رسم]
+const JOBS=[
+['طبيبة','#ef476f','#ffe3ea',`<path d="M20 10v13a10 10 0 0 0 20 0V10" fill="none" ${sw(3.5)}/><circle cx="20" cy="10" r="3.5" fill="${O}"/><circle cx="40" cy="10" r="3.5" fill="${O}"/><path d="M30 33v7a10 10 0 0 0 20 0v-5" fill="none" ${sw(3.5)}/><circle cx="50" cy="32" r="6" fill="#ef476f" ${sw(2.5)}/>`],
+['معلمة','#06a77d','#dcf7ec',`<path d="M22 40l-6 15M38 40l6 15" fill="none" ${sw(3)}/><rect x="7" y="9" width="46" height="31" rx="3" fill="#2a9d8f" ${sw(3)}/><path d="M14 19h22M14 27h14" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><circle cx="50" cy="49" r="8" fill="#ef476f" ${sw(2.5)}/><path d="M50 41c0-3 2-5 5-5" fill="none" stroke="#06a77d" stroke-width="3" stroke-linecap="round"/>`],
+['مهندسة','#e9a800','#fff4d1',`<path d="M10 41a22 21 0 0 1 44 0z" fill="#ffd166" ${sw(3)}/><path d="M26 41V22h12v19" fill="#ffe9a8" ${sw(2.5)}/><rect x="5" y="41" width="54" height="8" rx="4" fill="#f4a261" ${sw(3)}/>`],
+['ممرضة','#e63946','#ffe5e7',`<path d="M23 18v-6h18v6" fill="none" ${sw(3)}/><rect x="10" y="18" width="44" height="36" rx="7" fill="#fff" ${sw(3)}/><path d="M28 26h8v7h7v8h-7v7h-8v-7h-7v-8h7z" fill="#e63946"/>`],
+['صيدلانية','#118ab2','#ddf3fb',`<g transform="rotate(-40 32 32)"><rect x="9" y="21" width="46" height="22" rx="11" fill="#fff" ${sw(3)}/><path d="M32 21h12a11 11 0 0 1 0 22H32z" fill="#118ab2" ${sw(3)}/></g><circle cx="49" cy="13" r="4.5" fill="#ffd166" ${sw(2)}/><circle cx="14" cy="51" r="4" fill="#06d6a0" ${sw(2)}/>`],
+['طبيبة أسنان','#4cc9f0','#e1f7fd',`<path transform="translate(0 2) scale(1.333)" d="${TOOTH}" fill="#fff" stroke="${O}" stroke-width="2.3" stroke-linejoin="round"/><path d="M50 6l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" fill="#ffd166" ${sw(1.5)}/>`],
+['مهندسة معمارية','#e76f51','#ffe8df',`<rect x="15" y="28" width="34" height="26" fill="#ffe8d6" ${sw(3)}/><path d="M9 30L32 11l23 19z" fill="#e76f51" ${sw(3)}/><rect x="28" y="39" width="8" height="15" fill="#118ab2" ${sw(2.5)}/><rect x="19" y="33" width="6" height="6" fill="#8ecae6" ${sw(2)}/><rect x="39" y="33" width="6" height="6" fill="#8ecae6" ${sw(2)}/>`],
+['مبرمجة','#5a189a','#efe3ff',`<rect x="11" y="12" width="42" height="28" rx="3" fill="#3a0ca3" ${sw(3)}/><path d="M24 20l-6 6 6 6M40 20l6 6-6 6M35 19l-6 14" fill="none" stroke="#06d6a0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 44h54l-5 7H10z" fill="#adb5bd" ${sw(3)}/>`],
+['عالمة','#2a9d8f','#dcf5f2',`<path d="M27 8v16L13 48a4 4 0 0 0 3.5 6h31a4 4 0 0 0 3.5-6L37 24V8z" fill="#fff"/><path d="M19 38h26l6 10a4 4 0 0 1-3.5 6h-31A4 4 0 0 1 13 48z" fill="#06d6a0"/><path d="M25 8h14M27 8v16L13 48a4 4 0 0 0 3.5 6h31a4 4 0 0 0 3.5-6L37 24V8" fill="none" ${sw(3)}/><circle cx="27" cy="46" r="2.5" fill="#fff"/><circle cx="36" cy="49" r="2" fill="#fff"/><circle cx="47" cy="12" r="3.5" fill="#80ffdb" ${sw(1.8)}/>`],
+['رائدة فضاء','#3a0ca3','#e6e0ff',`<path d="M21 34l-9 11h11zM43 34l9 11H41z" fill="#ef476f" ${sw(2.5)}/><path d="M26 41l6 16 6-16z" fill="#ffd166" ${sw(2.5)}/><path d="M32 5c10 8 13 21 11 36H21c-2-15 1-28 11-36z" fill="#fff" ${sw(3)}/><circle cx="32" cy="22" r="5.5" fill="#8ecae6" ${sw(2.5)}/>`],
+['طيّارة','#0077b6','#dceefa',`<path transform="translate(-0.5 0) scale(1.333)" d="M24 8c2 0 2 3 2 5v8l12 7v4l-12-4v7l4 3v3l-6-2-6 2v-3l4-3v-7l-12 4v-4l12-7v-8c0-2 0-5 2-5z" fill="#90e0ef" stroke="${O}" stroke-width="2.2" stroke-linejoin="round"/>`],
+['فنانة ومصممة','#d00070','#ffe0f0',`<path transform="scale(1.333)" d="M24 9c-9 0-15 7-15 15s6 15 13 15c3 0 3-3 2-5s0-4 3-4h5c5 0 8-3 8-7 0-8-7-14-16-14z" fill="#ffe8d6" stroke="${O}" stroke-width="2.2" stroke-linejoin="round"/><circle cx="22" cy="28" r="4" fill="#ef476f"/><circle cx="32" cy="21" r="4" fill="#ffd166"/><circle cx="42" cy="27" r="4" fill="#118ab2"/><circle cx="25" cy="39" r="4" fill="#06d6a0"/>`],
+['كاتبة','#7b2cbf','#f1e6ff',`<path d="M5 15c9-4 18-3 27 2 9-5 18-6 27-2v35c-9-4-18-3-27 2-9-5-18-6-27-2z" fill="#fff" ${sw(3)}/><path d="M32 17v35" stroke="${O}" stroke-width="2.5"/><path d="M11 24h15M11 31h15M11 38h10M38 24h15M38 31h12" stroke="#9d4edd" stroke-width="3" stroke-linecap="round"/>`],
+['محامية','#b07d16','#fdf1d6',`<path d="M32 9v40M20 54h24M10 17h44" fill="none" ${sw(3.5)}/><path d="M10 17L4 32M10 17l6 15M54 17l-6 15M54 17l6 15" stroke="${O}" stroke-width="2"/><path d="M3 32a7 6 0 0 0 14 0zM47 32a7 6 0 0 0 14 0z" fill="#ffd166" ${sw(2.5)}/><circle cx="32" cy="9" r="4.5" fill="#ffd166" ${sw(2.5)}/>`],
+['رائدة أعمال','#9c6644','#f5e6da',`<path d="M24 18v-6h16v6" fill="none" ${sw(3)}/><rect x="7" y="18" width="50" height="35" rx="6" fill="#bc6c25" ${sw(3)}/><path d="M7 33h50" stroke="${O}" stroke-width="3"/><rect x="28" y="29" width="8" height="8" rx="2" fill="#ffd166" ${sw(2)}/>`],
+['إعلامية','#f72585','#ffe0f0',`<path d="M14 29a18 18 0 0 0 36 0M32 47v8M22 56h20" fill="none" ${sw(3.5)}/><rect x="22" y="5" width="20" height="32" rx="10" fill="#e9ecef" ${sw(3)}/><path d="M22 17h20M22 24h20" stroke="#adb5bd" stroke-width="2.5"/>`],
+['طاهية','#f4845f','#ffe9df',`<path transform="translate(-0.5 1) scale(1.333)" d="M15 30c-4-1-6-4-6-7 0-4 4-7 8-6 1-4 4-6 7-6s6 2 7 6c4-1 8 2 8 6 0 3-2 6-6 7v8H15z" fill="#fff" stroke="${O}" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 44h23" stroke="#f4845f" stroke-width="3"/>`],
+['مصوّرة','#457b9d','#e0edf5',`<path d="M22 16l4-6h12l4 6" fill="#adb5bd" ${sw(3)}/><rect x="6" y="16" width="52" height="37" rx="7" fill="#457b9d" ${sw(3)}/><circle cx="32" cy="35" r="12" fill="#fff" ${sw(3)}/><circle cx="32" cy="35" r="6" fill="#1d3557"/><circle cx="49" cy="24" r="3" fill="#ffd166"/>`],
+['طبيبة بيطرية','#bc6c25','#f8eadc',`<ellipse cx="32" cy="43" rx="12" ry="10" fill="#bc6c25" ${sw(2.5)}/><ellipse cx="15" cy="29" rx="5.5" ry="6.5" fill="#bc6c25" ${sw(2.5)}/><ellipse cx="25" cy="16" rx="5.5" ry="6.5" fill="#bc6c25" ${sw(2.5)}/><ellipse cx="39" cy="16" rx="5.5" ry="6.5" fill="#bc6c25" ${sw(2.5)}/><ellipse cx="49" cy="29" rx="5.5" ry="6.5" fill="#bc6c25" ${sw(2.5)}/>`],
+['مهنة أخرى','#e9a800','#fff4d1',`<path d="${STAR}" fill="#ffd166" ${sw(3)}/>`]
+];
+// أيقونات صغيرة (24)
+const G={
+book:'<path d="M3 6c3-1 6-1 9 1 3-2 6-2 9-1v13c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 7v13"/>',
+brush:'<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/>',
+flask:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7 15h10"/>',
+math:'<path d="M4 7h6M7 4v6M14 7h6M5 14l5 5M10 14l-5 5M14 15h6M14 19h6"/>',
+pc:'<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16v4"/>',
+ball:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3.5 3 3.5 14 0 17M12 3.5c-3.5 3-3.5 14 0 17"/>',
+pot:'<path d="M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M2 10h20M9 6c0-2 2-2 2-4M14 6c0-2 2-2 2-4"/>',
+heart:'<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/>',
+leaf:'<path d="M5 19C5 10 11 5 20 4c0 9-5 15-14 15z"/><path d="M5 19l8-8"/>',
+scis:'<circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 8.5L20 18M8.5 15.5L20 6"/>',
+pen:'<path d="M15 4l5 5L9 20H4v-5z"/><path d="M13 6l5 5"/>',
+mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6"/>',
+star:'<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3l-5.5 2.9 1-6.2L3 9.6l6.2-.9z"/>',
+bulb:'<path d="M9 18h6M10 21h4M8 15c-2-1.5-3-3.5-3-6a7 7 0 0 1 14 0c0 2.5-1 4.5-3 6z"/>',
+list:'<path d="M4 6h2M4 12h2M4 18h2M9 6h11M9 12h11M9 18h11"/>',
+flag:'<path d="M5 21V4M5 4h13l-3 4.5 3 4.5H5"/>',
+team:'<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-4 3-6 6-6s6 2 6 6M10 20c0-4 3-6 6-6s6 2 6 6"/>',
+spark:'<path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/>',
+glass:'<path d="M6 3h12M6 21h12M7 3c0 6 10 6 10 9s-10 3-10 9M17 3c0 6-10 6-10 9s10 3 10 9"/>',
+chat:'<path d="M4 5h16v10H9l-5 4z"/>',
+target:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/>',
+search:'<circle cx="10" cy="10" r="6"/><path d="M15 15l5 5"/>',
+shield:'<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+cap:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/>',
+home:'<path d="M4 11l8-7 8 7v9H4z"/><path d="M12 17s-3-1.8-3-3.6a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 1.8-3 3.6-3 3.6z"/>',
+build:'<path d="M3 21h18M5 21V9h5v12M10 21V4h5v17M15 21v-8h4v8"/>',
+person:'<circle cx="12" cy="7" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/>',
+cert:'<rect x="3" y="4" width="18" height="13" rx="1.5"/><circle cx="12" cy="10" r="3"/><path d="M10 13l-1 7 3-2 3 2-1-7"/>'
+};
+const ico=(k,c,w=2.2)=>`<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${G[k]}</svg>`;
+const LIKES=[['القراءة','book','#7b2cbf','#f1e6ff'],['الرسم والتلوين','brush','#d00070','#ffe0f0'],['العلوم والتجارب','flask','#06a77d','#dcf7ec'],['الرياضيات والأرقام','math','#118ab2','#ddf3fb'],['الحاسب والتقنية','pc','#3a0ca3','#e6e0ff'],['الرياضة والحركة','ball','#e76f51','#ffe8df'],['الطبخ','pot','#f4845f','#ffe9df'],['مساعدة الآخرين','heart','#ef476f','#ffe3ea'],['الطبيعة والحيوانات','leaf','#2d9a4b','#e1f5e5'],['الأشغال اليدوية','scis','#b07d16','#fdf1d6'],['كتابة القصص','pen','#5a189a','#efe3ff'],['الإلقاء والتمثيل','mic','#f72585','#ffe0f0'],['الفضاء والنجوم','star','#0077b6','#dceefa'],['الألغاز والتفكير','bulb','#e9a800','#fff4d1']];
+const SKILLS=[['التنظيم والترتيب','list','#118ab2','#ddf3fb'],['القيادة','flag','#ef476f','#ffe3ea'],['التعاون مع زميلاتي','team','#06a77d','#dcf7ec'],['الإبداع والخيال','spark','#d00070','#ffe0f0'],['حل المشكلات','bulb','#e9a800','#fff4d1'],['الصبر','glass','#9c6644','#f5e6da'],['التحدث بثقة','chat','#7b2cbf','#f1e6ff'],['الدقة والإتقان','target','#e76f51','#ffe8df'],['حب الاستطلاع','search','#0077b6','#dceefa'],['تحمّل المسؤولية','shield','#2d9a4b','#e1f5e5']];
+const GOALS=[['أن أخدم ديني ووطني','flag','#2d9a4b','#e1f5e5'],['أن أساعد الناس وأخفف عنهم','heart','#ef476f','#ffe3ea'],['أن أكون قدوة لغيري','star','#e9a800','#fff4d1'],['أن أبتكر شيئًا جديدًا يفيد العالم','bulb','#7b2cbf','#f1e6ff'],['أن أتفوق في دراستي','cap','#118ab2','#ddf3fb'],['أن أجعل والديّ فخورين بي','home','#d00070','#ffe0f0'],['أن أشارك في بناء وطني ورؤيته 2030','build','#06a77d','#dcf7ec']];
+const GRADES=['الأول','الثاني','الثالث','الرابع','الخامس','السادس'];
+const GC=['#ef476f','#f4845f','#e9a800','#06a77d','#118ab2','#7b2cbf'];
+const MAX={likes:3,skills:3,goals:2};
+const SRC={likes:LIKES,skills:SKILLS,goals:GOALS};
+const STEPS=['اسمي','حلمي','أحب','أتميز','طموحي','شهادتي'];
+const STEP_IC=[['person','#ef476f'],['star','#e9a800'],['heart','#d00070'],['spark','#7b2cbf'],['flag','#06a77d'],['cert','#118ab2']];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const jobOf=n=>JOBS.find(j=>j[0]===n);
+const jobSvg=n=>{const j=jobOf(n);return j?`<svg viewBox="0 0 64 64">${j[3]}</svg>`:''};
+const find=(k,t)=>SRC[k].find(x=>x[0]===t);
+const blank=()=>({name:'',grade:'',job:'',other:'',likes:[],skills:[],goals:[]});
+let d=blank(),step=0,queue=[];
+try{queue=JSON.parse(localStorage.getItem('mhn-queue')||'[]')}catch(e){}
+const saveQ=()=>{try{localStorage.setItem('mhn-queue',JSON.stringify(queue))}catch(e){}};
+let hijri='';try{hijri=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(new Date())}catch(e){}
+
+// محطات الطريق
+const PTS=[[1080,252],[900,262],[690,215],[500,256],[320,246],[150,232]];
+$('stones').innerHTML=PTS.map(([x,y],i)=>`<g class="stone" data-i="${i}" transform="translate(${x} ${y})"><circle class="s" r="24"/><text text-anchor="middle" dy="9">${i+1}</text><text class="lb" text-anchor="middle" y="-34">${STEPS[i]}</text></g>`).join('');
+STEP_IC.forEach(([k,c],i)=>$('ic'+i).innerHTML=`<svg viewBox="0 0 66 66"><circle cx="33" cy="33" r="32" fill="${c}"/>${ico(k,'#fff',2.4).replace('<svg ','<svg x="15" y="15" width="36" height="36" ')}</svg>`);
+
+$('grades').innerHTML=GRADES.map((g,i)=>`<button class="gr" style="--c:${GC[i]}" data-g="${g}"><b>${i+1}</b>${g}</button>`).join('');
+$('grades').onclick=e=>{const b=e.target.closest('.gr');if(!b)return;d.grade=d.grade===b.dataset.g?'':b.dataset.g;paint()};
+$('jobs').innerHTML=JOBS.map(([n,c,t])=>`<button class="tile" style="--c:${c};--t:${t}" data-v="${n}"><span class="ill">${jobSvg(n)}</span>${n}</button>`).join('');
+$('jobs').onclick=e=>{const b=e.target.closest('.tile');if(!b)return;d.job=b.dataset.v;paint();if(d.job==='مهنة أخرى')$('other').focus()};
+for(const k of ['likes','skills','goals']){
+  $(k).innerHTML=SRC[k].map(([n,ic,c,t])=>`<button class="tile" style="--c:${c};--t:${t}" data-v="${n}"><span class="ill">${ico(ic,c)}</span>${n}</button>`).join('');
+  $(k).onclick=e=>{const b=e.target.closest('.tile');if(!b||b.disabled)return;const a=d[k],v=b.dataset.v,i=a.indexOf(v);if(i>-1)a.splice(i,1);else if(a.length<MAX[k])a.push(v);paint()};
+}
+$('name').oninput=e=>{d.name=e.target.value;paint()};
+$('other').oninput=e=>{d.other=e.target.value;paint()};
+
+const jobText=x=>x.job==='مهنة أخرى'?x.other.trim():x.job;
+function ok(s){return[d.name.trim(),jobText(d),d.likes.length,d.skills.length,d.goals.length][s]}
+const NEED=['اكتبي اسمك أولًا','اختاري مهنة','اختاري شيئًا تحبينه','اختاري مهارة','اختاري طموحًا'];
+
+function paint(){
+  [...$('grades').children].forEach(b=>b.classList.toggle('on',b.dataset.g===d.grade));
+  [...$('jobs').children].forEach(b=>b.classList.toggle('on',b.dataset.v===d.job));
+  $('other').style.display=d.job==='مهنة أخرى'?'block':'none';
+  for(const k of ['likes','skills','goals'])[...$(k).children].forEach(b=>{const on=d[k].includes(b.dataset.v);b.classList.toggle('on',on);b.disabled=!on&&d[k].length>=MAX[k]});
+  const last=step===5;
+  $('prev').style.visibility=step?'visible':'hidden';
+  $('next').hidden=last;$('add').hidden=$('printOne').hidden=!last;
+  $('next').disabled=!last&&!ok(step);
+  $('hint').textContent=!last&&!ok(step)?NEED[step]:'';
+}
+function go(s){
+  step=s;document.querySelectorAll('.step').forEach(el=>el.classList.toggle('show',+el.dataset.s===s));
+  document.querySelectorAll('.stone').forEach(g=>{const i=+g.dataset.i;g.classList.toggle('cur',i===s);g.classList.toggle('done',i<s)});
+  if(s===5){$('pv').innerHTML=certHTML(d);fit()}
+  paint();if(s===0)$('name').focus();
+}
+$('next').onclick=()=>{if(ok(step))go(step+1);window.scrollTo({top:0,behavior:'smooth'})};
+$('prev').onclick=()=>go(Math.max(0,step-1));
+
+function frame(){
+  const balloon=(x,y,c)=>`<path d="M${x} ${y+38}c-4 14 6 20 0 34" stroke="#6b6f80" stroke-width="1.5" fill="none"/><ellipse cx="${x}" cy="${y}" rx="22" ry="27" fill="${c}"/><path d="M${x-4} ${y+26}h8l-4 6z" fill="${c}"/><ellipse cx="${x-8}" cy="${y-9}" rx="5" ry="8" fill="#fff" opacity=".45"/>`;
+  const st=(x,y,s,c)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0-10l2.9 6 6.6.9-4.8 4.6 1.2 6.5L0 4.9-5.9 8l1.2-6.5L-9.5-3.1l6.6-.9z" fill="${c}"/>`;
+  const dots=Array.from({length:40},(_,i)=>{const c=['#ef476f','#ffd166','#06a77d','#118ab2','#7b2cbf'][i%5];return `<circle cx="${40+i*26.5}" cy="20" r="5" fill="${c}"/><circle cx="${40+i*26.5}" cy="772" r="5" fill="${c}"/>`}).join('');
+  return `<svg class="frame" viewBox="0 0 1122 792" aria-hidden="true"><rect width="1122" height="792" fill="#fffdf6"/>${dots}
+  <rect x="34" y="34" width="1054" height="724" rx="34" fill="none" stroke="#7b2cbf" stroke-width="5"/>
+  <rect x="46" y="46" width="1030" height="700" rx="26" fill="none" stroke="#ffd166" stroke-width="3" stroke-dasharray="14 10"/>
+  ${balloon(78,118,'#ef476f')}${balloon(1044,118,'#118ab2')}
+  ${st(330,178,1.3,'#ffd166')}${st(800,176,1.3,'#7b2cbf')}${st(70,620,1.5,'#ffd166')}${st(1050,620,1.5,'#06a77d')}
+  <path d="M50 738c100-18 180-10 250 4v4H50z" fill="#c8f0d6"/><path d="M1072 738c-100-18-180-10-250 4v4h250z" fill="#c8f0d6"/></svg>`;
+}
+const rays=c=>`<svg viewBox="0 0 170 170">${Array.from({length:16},(_,i)=>`<path transform="rotate(${i*22.5} 85 85)" d="M85 2l7 30h-14z" fill="${i%2?'#ffd166':c}"/>`).join('')}<circle cx="85" cy="85" r="52" fill="${c}"/></svg>`;
+function list(k,a){return a.length?`<ul>${a.map(t=>{const f=find(k,t);return `<li>${f?ico(f[1],f[2],2.4):''}<span>${esc(t)}</span></li>`}).join('')}</ul>`:'<ul><li class="emp">...</li></ul>'}
+function certHTML(x){
+  const j=jobOf(x.job),jt=jobText(x),c=j?j[1]:'#c9b8f5';
+  return `<div class="cert">${frame()}
+  <div class="hd"><div>المملكة العربية السعودية<br>وزارة التعليم<br>ابتدائية الخنساء برغدان</div><div style="text-align:left">التوجيه الطلابي<br>الأسبوع الوطني للمهن</div></div>
+  <div class="ttl"><h1>شهادة رحلتي المهنية</h1><div>خطوتي الأولى نحو مستقبلي بثقة ووعي</div></div>
+  <div class="who"><div class="l">أنا الطالبة</div>
+    <div class="rib"><svg viewBox="0 0 660 96" preserveAspectRatio="none"><path d="M0 22h60v60H0l22-30z" fill="#b3123f"/><path d="M660 22h-60v60h60l-22-30z" fill="#b3123f"/><path d="M40 8h580v70H40z" fill="#ef476f"/><path d="M48 16h564v54H48z" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 6"/></svg><span>${x.name.trim()?esc(x.name.trim()):'<i class="emp">اسم الطالبة</i>'}</span></div>
+    <div class="g">${x.grade?'الصف '+esc(x.grade)+' الابتدائي':''}</div></div>
+  <div class="med"><div class="c">${rays(c)}<div class="in">${j?jobSvg(x.job):''}</div></div><div class="l">أحلم أن أكون</div><div class="j">${jt?esc(jt):'<span class="emp">المهنة</span>'}</div></div>
+  <div class="cols">
+    <div class="col" style="--c:#d00070;--t:#fff2f8"><div class="h"><i>${ico('heart','#d00070',2.6)}</i>ميولي واهتماماتي</div>${list('likes',x.likes)}</div>
+    <div class="col" style="--c:#7b2cbf;--t:#f7f1ff"><div class="h"><i>${ico('spark','#7b2cbf',2.6)}</i>مهاراتي التي أتميز بها</div>${list('skills',x.skills)}</div>
+    <div class="col" style="--c:#06a77d;--t:#effbf6"><div class="h"><i>${ico('flag','#06a77d',2.6)}</i>طموحي وهدفي</div>${list('goals',x.goals)}</div>
+  </div>
+  <div class="pr">وأعِدُ نفسي أن أجتهد وأتعلّم حتى أصل إلى حلمي بإذن الله</div>
+  <div class="sig"><div>الموجهة الطلابية<br><b>أ. أمل علي الغامدي</b></div><div class="dt">${esc(hijri)}</div><div>مديرة المدرسة<br><b>هند علي هياس</b></div></div>
+</div>`;
+}
+function fit(){const pv=$('pv'),c=pv.firstElementChild;if(!c)return;const s=pv.clientWidth/1122;c.style.transform=`scale(${s})`;pv.style.height=(792*s)+'px'}
+const ro=new ResizeObserver(fit);ro.observe($('pv'));
+
+function renderQ(){$('qc').textContent=queue.length;$('qlist').innerHTML=queue.length?queue.map((x,i)=>`<li>${esc(x.name)} <button data-i="${i}">حذف</button></li>`).join(''):'<p style="color:#6b6f80">لا توجد شهادات محفوظة بعد</p>';$('printAll').disabled=!queue.length}
+$('qlist').onclick=e=>{const b=e.target.closest('button');if(!b)return;queue.splice(+b.dataset.i,1);saveQ();renderQ()};
+$('openQ').onclick=()=>{renderQ();$('panel').classList.add('show')};
+$('closeQ').onclick=()=>$('panel').classList.remove('show');
+$('panel').onclick=e=>{if(e.target===$('panel'))$('panel').classList.remove('show')};
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2400)}
+function doPrint(arr){$('printArea').innerHTML=arr.map(certHTML).join('');try{window.print()}catch(e){toast('الطباعة تعمل من موقعك على GitHub')}}
+$('printOne').onclick=()=>doPrint([d]);
+$('printAll').onclick=()=>doPrint(queue);
+$('add').onclick=()=>{queue.push(JSON.parse(JSON.stringify(d)));saveQ();renderQ();toast('حُفظت شهادة '+d.name.trim());d=blank();$('name').value='';$('other').value='';go(0)};
+let armed=false;
+$('clear').onclick=()=>{if(!armed){armed=true;$('clear').textContent='اضغطي مرة ثانية للتأكيد';setTimeout(()=>{armed=false;$('clear').textContent='تفريغ القائمة'},3000);return}queue=[];saveQ();renderQ();armed=false;$('clear').textContent='تفريغ القائمة'};
+renderQ();go(0);
+}
+</script>
+</body>
+</html>
