@@ -108,9 +108,8 @@ input[type=text]:focus{outline:4px solid #ef476f44;border-color:var(--pink)}
 <main>
   <div class="card">
     <section class="step" data-s="0">
-      <div class="q"><span id="ic0"></span><div><h2>أهلًا يا بطلة! ما اسمك؟</h2><p>اكتبي اسمك الثلاثي ثم اختاري صفك</p></div></div>
+      <div class="q"><span id="ic0"></span><div><h2>أهلًا يا بطلة! ما اسمك؟</h2><p>اكتبي اسمك الثلاثي</p></div></div>
       <input type="text" id="name" placeholder="اسمي الثلاثي" autocomplete="off">
-      <div class="grades" id="grades"></div>
     </section>
     <section class="step" data-s="1">
       <div class="q"><span id="ic1"></span><div><h2>ماذا تحلمين أن تكوني؟</h2><p>اختاري مهنة واحدة</p></div></div>
@@ -237,8 +236,8 @@ const PTS=[[1080,252],[900,262],[690,215],[500,256],[320,246],[150,232]];
 $('stones').innerHTML=PTS.map(([x,y],i)=>`<g class="stone" data-i="${i}" transform="translate(${x} ${y})"><circle class="s" r="24"/><text text-anchor="middle" dy="9">${i+1}</text><text class="lb" text-anchor="middle" y="-34">${STEPS[i]}</text></g>`).join('');
 STEP_IC.forEach(([k,c],i)=>$('ic'+i).innerHTML=`<svg viewBox="0 0 66 66"><circle cx="33" cy="33" r="32" fill="${c}"/>${ico(k,'#fff',2.4).replace('<svg ','<svg x="15" y="15" width="36" height="36" ')}</svg>`);
 
-$('grades').innerHTML=GRADES.map((g,i)=>`<button class="gr" style="--c:${GC[i]}" data-g="${g}"><b>${i+1}</b>${g}</button>`).join('');
-$('grades').onclick=e=>{const b=e.target.closest('.gr');if(!b)return;d.grade=d.grade===b.dataset.g?'':b.dataset.g;paint()};
+if($('grades'))$('grades').innerHTML=GRADES.map((g,i)=>`<button class="gr" style="--c:${GC[i]}" data-g="${g}"><b>${i+1}</b>${g}</button>`).join('');
+if($('grades'))$('grades').onclick=e=>{const b=e.target.closest('.gr');if(!b)return;d.grade=d.grade===b.dataset.g?'':b.dataset.g;paint()};
 $('jobs').innerHTML=JOBS.map(([n,c,t])=>`<button class="tile" style="--c:${c};--t:${t}" data-v="${n}"><span class="ill">${jobSvg(n)}</span>${n}</button>`).join('');
 $('jobs').onclick=e=>{const b=e.target.closest('.tile');if(!b)return;d.job=b.dataset.v;paint();if(d.job==='مهنة أخرى')$('other').focus()};
 for(const k of ['likes','skills','goals']){
@@ -253,7 +252,7 @@ function ok(s){return[d.name.trim(),jobText(d),d.likes.length,d.skills.length,d.
 const NEED=['اكتبي اسمك أولًا','اختاري مهنة','اختاري شيئًا تحبينه','اختاري مهارة','اختاري طموحًا'];
 
 function paint(){
-  [...$('grades').children].forEach(b=>b.classList.toggle('on',b.dataset.g===d.grade));
+  [...($('grades')?.children||[])].forEach(b=>b.classList.toggle('on',b.dataset.g===d.grade));
   [...$('jobs').children].forEach(b=>b.classList.toggle('on',b.dataset.v===d.job));
   $('other').style.display=d.job==='مهنة أخرى'?'block':'none';
   for(const k of ['likes','skills','goals'])[...$(k).children].forEach(b=>{const on=d[k].includes(b.dataset.v);b.classList.toggle('on',on);b.disabled=!on&&d[k].length>=MAX[k]});
@@ -300,30 +299,29 @@ async function drawCert(x,cv){
   c.strokeStyle='#ff8fab';c.lineWidth=8;rr(c,18,18,W-36,H-36,40);c.stroke();
   c.setLineDash([2,14]);c.strokeStyle='#ffd166';c.lineWidth=7;rr(c,34,34,W-68,H-68,30);c.stroke();c.setLineDash([]);
   // نجوم ونقاط
-  [[300,150,10,'#ffd166'],[830,150,10,'#b8a1ff'],[70,520,12,'#7bdcb5'],[1052,520,12,'#ffd166'],[560,40+30,0,'#fff']].forEach(a=>a[2]&&star(c,...a));
-  [[250,200,'#ff8fab'],[880,205,'#7bdcb5'],[90,330,'#8ecae6'],[1030,330,'#ff8fab']].forEach(([a,b,col])=>{c.fillStyle=col;c.beginPath();c.arc(a,b,5,0,7);c.fill()});
+  [[290,160,10,'#ffd166'],[832,160,10,'#b8a1ff'],[70,600,12,'#7bdcb5'],[1052,600,12,'#ffd166'],[560,40+30,0,'#fff']].forEach(a=>a[2]&&star(c,...a));
+  [[372,280,'#ff8fab'],[750,280,'#7bdcb5'],[90,330,'#8ecae6'],[1030,330,'#ff8fab']].forEach(([a,b,col])=>{c.fillStyle=col;c.beginPath();c.arc(a,b,5,0,7);c.fill()});
   // غيوم الرأس
   cloud(150,90,1.9);cloud(972,90,1.9);
   T('ابتدائية الخنساء',972,88,19,700,'#5a4a8a');T('برغدان',972,112,17,600,'#7a6aa8');
   T('التوجيه الطلابي',150,88,19,700,'#5a4a8a');T('الأسبوع الوطني للمهن',150,112,15,600,'#7a6aa8');
   // العنوان
   T('شهادة رحلتي المهنية',561,112,58,800,'#ff5c8a','center','#fff');
-  T(x.grade?'أنا الطالبة في الصف '+x.grade+' الابتدائي':'أنا الطالبة',561,165,22,600,'#7a6aa8');
-  const nm=x.name.trim();let ns=50;c.font=`800 ${F(ns)}`;while(c.measureText(nm).width>560&&ns>26){ns-=2;c.font=`800 ${F(ns)}`}
-  T(nm,561,218,ns,800,'#6a4cff','center','#fff');
+  const nm=x.name.trim();let ns=60;c.font=`800 ${F(ns)}`;while(c.measureText(nm).width>720&&ns>26){ns-=2;c.font=`800 ${F(ns)}`}
+  T(nm,561,240,ns,800,'#6a4cff','center','#fff');
   // قوس قزح + رسمة المهنة
-  const cx=561,cy=412;
+  const cx=561,cy=440;
   ['#ff8fab','#ffb38a','#ffd166','#7bdcb5','#8ecae6','#b8a1ff'].forEach((col,i)=>{c.strokeStyle=col;c.lineWidth=12;c.lineCap='butt';c.beginPath();c.arc(cx,cy,163-i*12,Math.PI,2*Math.PI);c.stroke()});c.lineCap='round';
   cloud(cx-133,cy+6,1.05);cloud(cx+133,cy+6,1.05);
   c.fillStyle='#fff';c.beginPath();c.arc(cx,cy,88,0,7);c.fill();c.strokeStyle=j?j[1]:'#b8a1ff';c.lineWidth=5;c.stroke();
   if(j){const im=await loadImg(svgURL(j[3],'0 0 64 64'));if(im)c.drawImage(im,cx-64,cy-66,128,128)}
   // شريط المهنة
-  const lab='أحلم أن أكون: ',jtF=24+0;c.font=`800 ${F(30)}`;const jw=c.measureText(jt).width;c.font=`700 ${F(22)}`;const lw=c.measureText(lab).width;
-  const pw=Math.max(300,jw+lw+60);c.fillStyle='#ffd166';rr(c,cx-pw/2,506,pw,52,26);c.fill();c.strokeStyle='#fff';c.lineWidth=4;rr(c,cx-pw/2,506,pw,52,26);c.stroke();
-  const startR=cx+(jw+lw)/2;T(lab,startR,541,22,700,'#7a4b00','right');T(jt,startR-lw,543,30,800,INK,'right');
+  const ft=jt+' المستقبل';let fz=32;c.font=`800 ${F(fz)}`;while(c.measureText(ft).width>520&&fz>20){fz-=2;c.font=`800 ${F(fz)}`}const jw=c.measureText(ft).width;
+  const pw=Math.max(300,jw+70);c.fillStyle='#ffd166';rr(c,cx-pw/2,134,pw,50,25);c.fill();c.strokeStyle='#fff';c.lineWidth=4;rr(c,cx-pw/2,134,pw,50,25);c.stroke();
+  T(ft,cx,170,fz,800,INK);
   // بطاقتا الميول والمهارات
   const card=async(xl,label,key,ic,col,tint)=>{
-    const w=300,top=246,h=244,mid=xl+w/2;
+    const w=300,top=304,h=240,mid=xl+w/2;
     c.fillStyle=tint;rr(c,xl,top,w,h,30);c.fill();c.strokeStyle=col;c.lineWidth=4;rr(c,xl,top,w,h,30);c.stroke();
     c.font=`800 ${F(22)}`;const tw=c.measureText(label).width+64;
     c.fillStyle=col;rr(c,mid-tw/2,top-22,tw,44,22);c.fill();
